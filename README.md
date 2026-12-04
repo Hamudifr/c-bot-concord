@@ -10,6 +10,25 @@ built by default against x86_64 gnu11 but is extensible to ARMv7
 
 ---
 
+## Tests
+
+With Concord headers and SQLite development files installed, run:
+
+```sh
+make test
+```
+
+For a non-system Concord installation, pass its include directory:
+
+```sh
+make test CPPFLAGS="-I/path/to/concord-prefix/include"
+```
+
+The message-limit regression tests use an in-memory database and stub Discord
+requests, so no bot token or network connection is needed. They cover
+per-message deduplication, edit handling, daily limits, the text/media
+boundary, exemptions, and disabled limits.
+
 ---
 
 ## Unit service:
